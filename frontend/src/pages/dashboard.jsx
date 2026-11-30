@@ -13,7 +13,7 @@ function Dashboard() {
     // {       setUserdata(location.state)  
     //         console.log(userdata)
     // },)
-    const checkendpoint=async()=>{
+   const checkendpoint=async()=>{
         const response =await API.get("/api/get")
         console.log(response.data);
     }
@@ -21,9 +21,9 @@ function Dashboard() {
     return ( 
         <>
             
-            <div>HI</div>
+  <div>HI</div>
             <button onClick={()=>setCount(count+1)}>count</button><br/>
-            <button onClick={()=> checkendpoint}>submit</button>
+            <button onClick={checkendpoint}>submit</button>
         </>
      );
 }

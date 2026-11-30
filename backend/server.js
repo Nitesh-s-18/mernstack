@@ -1,16 +1,17 @@
 const express=require("express")
 const cors=require("cors")
-const app=express()
+const connectDB = require("./config/db")
+const dotenv=require("dotenv")
+dotenv.config()
+connectDB()
+const app = express()
 app.use(cors())
 app.use(express.json())
-app.get("/api/get",(req,res)=>
+
+const userRoutes=require("./routes/userroutes")
+app.use("/api/users",userRoutes)
+
+app.listen(5000,()=>
 {
-    res.status(200).json({
-        success:true,
-        message:"connection success"
-    })
-})
-app.listen((5001),()=>
-{
-    console.log("Server running on port 5001")
+    console.log("the backend is running on the port 5000")
 })

@@ -2,22 +2,32 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { resgisterschema } from "../components/formschema/registerschema";
-
+import API from "../components/api"
 function Register() {
     const navigate=useNavigate();
     const {register,handleSubmit,formState:{errors}}=useForm({resolver:zodResolver(resgisterschema)})
-    function onsubmit1(data){
-        console.log(data)
-        alert("register success")
-        navigate("/",{
-            state:data
-        })
-    }
+   const onSubmit1= async (data) =>{
+    try{
+        const response=await API.post("/api/users/register",data)
+        if(response.data.success === true)
+        { 
+            alert("register success")
+            navigate("/",
+                {
+                    state:data
+                }
+            )
+        }
+    }   catch(error)
+    {
+        console.log(error.response.data)
+    }    
+}
     return (  
         <>
          <div className=" flex  justify-center items-center ">
          <div className='mt-25 w max-w-sm  rounded-md border border-gray-400 bg-gray-100 px-3 shadow-md mt-4 pb-8 pt-4' >
-        <form className="form" onSubmit={handleSubmit(onsubmit1)}>
+        <form className="form" onSubmit={handleSubmit(onSubmit1)}>
             <h1 className=' text-center font-bold text-2xl '>REGISTER PAGE</h1>
         Name: <input type="text" placeholder="Enter your name" className='block w-full rounded-md border border-gray-300 px-3 py-2 text-center text-sm' {...register("name")}/>
         <p> {errors.name?.message}</p>
