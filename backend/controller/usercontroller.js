@@ -2,16 +2,23 @@ const User = require("../models/user")
 
 const registerUser = async(req, res) =>{
     try{
-        const { name, email, password, age} = req.body
+         console.log("Name:", req.body.name);
+console.log("Email:", req.body.email);
+console.log("Password:", req.body.password);
+console.log("Age:", req.body.age);
+       console.log("Backend received:", req.body);
 
-      if(!name||!email||!password||!age)
+const { name, email, password, age } = req.body || {};
 
-    {
-        res.status(400).json({
-            success:false,
-            message:"all fields are required"
-        })
-    }
+console.log(name, email, password, age);
+
+     if(!name||!email||!password||!age)
+{
+    return res.status(400).json({
+        success:false,
+        message:"all fields are required"
+    })
+}
 
             const existinguser= await User.findOne({email})
 

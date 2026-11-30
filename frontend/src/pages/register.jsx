@@ -8,6 +8,7 @@ function Register() {
     const {register,handleSubmit,formState:{errors}}=useForm({resolver:zodResolver(resgisterschema)})
    const onSubmit1= async (data) =>{
     try{
+        console.log("Frontend data:", data);
         const response=await API.post("/api/users/register",data)
         if(response.data.success === true)
         { 
@@ -31,7 +32,7 @@ function Register() {
             <h1 className=' text-center font-bold text-2xl '>REGISTER PAGE</h1>
         Name: <input type="text" placeholder="Enter your name" className='block w-full rounded-md border border-gray-300 px-3 py-2 text-center text-sm' {...register("name")}/>
         <p> {errors.name?.message}</p>
-        Email: <input type="email" placeholder="Enter your mail" className='block w-full rounded-md border border-gray-300 px-3 py-2 text-center text-sm'  {...register("email")}a/>
+        Email: <input type="email" placeholder="Enter your mail" className='block w-full rounded-md border border-gray-300 px-3 py-2 text-center text-sm'  {...register("email")}/>
         <p> {errors.email?.message}</p>
         Password: <input type="password" placeholder="Enter your password" className='block w-full rounded-md border border-gray-300 px-3 py-2 text-center text-sm' {...register("password")}/>
         <p> {errors.password?.message}</p>

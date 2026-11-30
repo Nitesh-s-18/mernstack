@@ -3,12 +3,13 @@ import login from '../assets/login.jpg'
 import { useLocation, useNavigate } from 'react-router-dom';
 import { resgisterschema } from '../components/formschema/registerschema';
 import { cache } from 'react';
+import API from "../components/api";
 function Login()
 {
 const location=useLocation()
 const navigate=useNavigate()
 const resgisterdata=location.state
-const[logindata,setLogindata]=useState({email : " ",password : " ",});
+const[logindata,setLogindata]=useState({email : "",password : "",});
 function handlechange(e)
 { e.preventDefault()
  setLogindata({
@@ -23,7 +24,7 @@ function handlechange(e)
   {
     e.preventDefault()
    try{
-    const response=await API.post("/api/users/login",Logindata)
+    const response=await API.post("/api/users/login",logindata)
     if(response.data.success === true)
     {
       alert("login successful")
@@ -51,7 +52,7 @@ function handlechange(e)
     <div className='w max-w-sm  rounded-md border border-gray-400 bg-gray-100 px-6 shadow-md mt-4 pb-8 pt-4' >
   <form onSubmit= {formsubmit} className="">
     <h1 className=' text-center font-bold text-2xl '>LOGIN PAGE</h1>
-   Email: <input type ="email" id="username"required  placeholder='Enter your name' className='block w-full rounded-md border border-gray-300 px-3 py-2 text-center text-sm'  name='username'onChange={handlechange} /> <br />  
+   Email: <input type ="email" id="username"required  placeholder='Enter your name' className='block w-full rounded-md border border-gray-300 px-3 py-2 text-center text-sm'  name='email'onChange={handlechange} /> <br />  
    Password: <input type ="password" required placeholder='Enter your password' className='block w-full  rounded-md border border-gray-300 px-3 py-2' name='password' onChange={handlechange}  /><br/>
    <button type="submit" className='bg-indigo-500  mx-auto block rounded-sm px-3 py-1 font-semibold text-white hover:bg-indigo-500'>Submit </button>
    </form>
