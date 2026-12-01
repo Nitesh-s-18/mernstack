@@ -24,9 +24,7 @@ const userSchema=new mongoose.Schema({
     },
     age:{
         type:Number,
-        required:[true,"Details must be filled"],
-        trim:true,
-    
+        required:[true,"Details must be filled"],    
     },
 })
 module.exports=mongoose.model("User",userSchema);

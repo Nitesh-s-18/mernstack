@@ -1,5 +1,6 @@
 // const { success } = require("zod");
 const User = require("../models/user")
+const bcrypt=require("bcrypt")
 
 const registerUser = async(req, res) =>{
     try
@@ -13,10 +14,12 @@ const registerUser = async(req, res) =>{
 //         message:"all fields are required"
 //     })
 // }
-            console.log("Before save")
+            
             const existinguser= await User.findOne({email})
+          
 
             if(existinguser)
+
             {
                  return res.status(409).json({
                     success:false,
@@ -25,11 +28,11 @@ const registerUser = async(req, res) =>{
                 })
             }
 
-
+        const hasedpassword=await bcrypt.hash(password,5)
         const data = new User({
             name,
             email,
-            password,
+            password:hasedpassword,
             age
         })
 
@@ -52,7 +55,7 @@ const registerUser = async(req, res) =>{
         {
             return res.status(409).json({
                 success:false,
-                message:"user already "
+                message:"user already exists "
 
             })
             
@@ -78,8 +81,8 @@ if(!user)
         message:"the user not found"
     })
 }
-
-if (user.password !== password) {
+const validpassword=await bcrypt.compare(password,user.password)
+if (!validpassword) {
   return res.status(400).json({
     success: false,
     message: "the password is wrong"
