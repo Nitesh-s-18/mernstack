@@ -108,6 +108,25 @@ catch(error)
     console.log(error)
 }
 }
+const getusers=async(req,res)=>{
+    try{
+        const users=await User.find().select("-password")
+        res.status(200).json({
+            success:true,
+            message:"data fetched",
+            data:users
+        })
+    }
+    catch(error)
+    {
+        res.status(500).json({
+            success:false,
+            message:"failed to fetch message",
+            error:error.message
+        })
+
+    }
+}
 
 
-module.exports = {registerUser,loginUser}
+module.exports = {registerUser,loginUser,getusers}
