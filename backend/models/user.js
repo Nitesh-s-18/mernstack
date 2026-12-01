@@ -1,9 +1,32 @@
-const mongoose=require("mongoose")
+const mongoose=require("mongoose");
+const { lowercase } = require("zod");
 
 const userSchema=new mongoose.Schema({
-    name:String,
-    email:String,
-    password:String,
-    age:Number
+    name:{
+        type:String,
+        minlength:[3,"Name must be of minimum 3 characters"],
+        required:[true,"Details must be filled"],
+        trim:true
+    
+    },
+    email:{
+        type:String,
+        unique:true,
+        required:[true,"Details must be filled"],
+        trim:true,
+        lowercase:true
+    
+    },
+    password:{
+        type:String,
+        required:[true,"Details must be filled"],
+        minlength:[3,"Minimum length must be 3"]    
+    },
+    age:{
+        type:Number,
+        required:[true,"Details must be filled"],
+        trim:true,
+    
+    },
 })
 module.exports=mongoose.model("User",userSchema);

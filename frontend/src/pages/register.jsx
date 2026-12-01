@@ -8,7 +8,6 @@ function Register() {
     const {register,handleSubmit,formState:{errors}}=useForm({resolver:zodResolver(resgisterschema)})
    const onSubmit1= async (data) =>{
     try{
-        console.log("Frontend data:", data);
         const response=await API.post("/api/users/register",data)
         if(response.data.success === true)
         { 

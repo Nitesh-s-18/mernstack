@@ -1,25 +1,19 @@
+// const { success } = require("zod");
 const User = require("../models/user")
 
 const registerUser = async(req, res) =>{
-    try{
-         console.log("Name:", req.body.name);
-console.log("Email:", req.body.email);
-console.log("Password:", req.body.password);
-console.log("Age:", req.body.age);
-       console.log("Backend received:", req.body);
+    try
+  {        
+            const { name, email, password, age } = req.body  ;
 
-const { name, email, password, age } = req.body || {};
-
-console.log(name, email, password, age);
-
-     if(!name||!email||!password||!age)
-{
-    return res.status(400).json({
-        success:false,
-        message:"all fields are required"
-    })
-}
-
+//      if(!name||!email||!password||!age)
+// {
+//     return res.status(400).json({
+//         success:false,
+//         message:"all fields are required"
+//     })
+// }
+            console.log("Before save")
             const existinguser= await User.findOne({email})
 
             if(existinguser)
@@ -47,12 +41,30 @@ console.log(name, email, password, age);
         })
 
     }catch(error){
-        res.status(500).json({
+        if(error.response==="ValidationError")
+        {
+        return res.status(400).json({
             success: false,
-            message: "Registraiton failed",
-            data: error
+            message:error.response.message
         })
+        }
+        if(error.code===11000)
+        {
+            return res.status(409).json({
+                success:false,
+                message:"user already "
+
+            })
+            
+        }   
+        return res.status(500).json({
+            success:false,
+             message:"Registration failed",
+             data:error.response
+        })    
     }
+
+    
 }
 
 const loginUser=async(req,res)=>{
