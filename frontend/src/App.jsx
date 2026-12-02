@@ -13,6 +13,7 @@ import Adminlayout from './pages/Admin/adminlayout'
 import Admindashboard from './pages/Admin/admindashboard'
 import Admindetails from './pages/Admin/admindetails'
 import Adminsettings from './pages/Admin/adminsettings'
+import Details from './pages/Admin/userdetails'
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
           <Route path="dashboard" element={<Admindashboard />} />
           <Route path="details" element={<Admindetails />} />
           <Route path="settings" element={<Adminsettings />} />
+          <Route path="userdetails" element={<Details />} />
         </Route>
 
       </Routes>
