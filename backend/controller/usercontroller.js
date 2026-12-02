@@ -1,10 +1,11 @@
 // const { success } = require("zod");
 const User = require("../models/user")
 const bcrypt=require("bcrypt")
+const jwt=require("jsonwebtoken")
 
 const registerUser = async(req, res) =>{
     try
-  {        
+  {       
             const { name, email, password, age } = req.body  ;
 
 //      if(!name||!email||!password||!age)
@@ -88,15 +89,25 @@ if (!validpassword) {
     message: "the password is wrong"
   });
 }
+const token=jwt.sign({
+    id:user._id,
+    role:"user"
+},
+
+process.env.JWT_SECRET,{
+    expiresIn:process.env.JWT_EXPIRES
+}
+)
 
 return res.status(200).json({
     success:true,
-    message:"the login successful",
+    message:"login successful",
+    token:token,
+
     userdata:{
         name:user.name,
         email:user.email,
         id:user._id,
-        password:user.password,
         age:user.age
 
     }
@@ -105,12 +116,18 @@ return res.status(200).json({
 }
 catch(error)
 {
-    console.log(error)
+    console.log(error);
+
+    return res.status(500).json({
+        success: false,
+        message: "Login failed",
+        error: error.message
+    });
 }
 }
 const getusers=async(req,res)=>{
     try{
-        const users=await User.find().select("-password")
+        const users=await User.find().select("-password" )
         res.status(200).json({
             success:true,
             message:"data fetched",

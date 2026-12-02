@@ -24,9 +24,12 @@ function handlechange(e)
   {
     e.preventDefault()
    try{
+    
     const response=await API.post("/api/users/login",logindata)
+    
     if(response.data.success === true)
     {
+      localStorage.setItem("token",response.data.token)
       alert("login successful")
       navigate("/dashboard",{
         state:response.data.userdata
