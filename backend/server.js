@@ -7,9 +7,12 @@ connectDB()
 const app = express()
 app.use(cors())
 app.use(express.json())
-
+const authRoutes=require("./routes/authroutes")
 const userRoutes=require("./routes/userroutes")
+const errormiddleware = require("./middleware/errorhandlingmiddleware")
 app.use("/api/users",userRoutes)
+app.use("/api/auth",authRoutes)
+app.use(errormiddleware)
 
 app.listen(5000,()=>
 {

@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { resgisterschema } from '../components/formschema/registerschema';
 import { cache } from 'react';
 import API from "../components/api";
+import { jwtDecode } from 'jwt-decode';
 function Login()
 {
 const location=useLocation()
@@ -25,15 +26,28 @@ function handlechange(e)
     e.preventDefault()
    try{
     
-    const response=await API.post("/api/users/login",logindata)
-    
+    const response=await API.post("/api/auth/login",logindata)
+    console.log(response.data)
     if(response.data.success === true)
     {
       localStorage.setItem("token",response.data.token)
+      const decode=jwtDecode(response.data.token)
+      console.log(decode)
+      if(decode.role === "admin")
+      {
       alert("login successful")
-      navigate("/dashboard",{
+      navigate("/admin/userdetails",{
         state:response.data.userdata
       })
+    }
+    else
+    {
+      alert("login successful")
+        navigate("/dashboard",{
+          state:response.data.userdata
+        })
+      
+    }
     }
 
    }

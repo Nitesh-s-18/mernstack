@@ -26,5 +26,11 @@ const userSchema=new mongoose.Schema({
         type:Number,
         required:[true,"Details must be filled"],    
     },
+    role:{
+        type:String,
+        default:"user"
+        
+
+    }
 })
 module.exports=mongoose.model("User",userSchema);
