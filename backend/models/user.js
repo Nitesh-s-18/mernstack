@@ -1,5 +1,5 @@
 const mongoose=require("mongoose");
-const { lowercase } = require("zod");
+
 
 const userSchema=new mongoose.Schema({
     name:{
