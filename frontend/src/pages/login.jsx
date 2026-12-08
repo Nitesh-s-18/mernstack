@@ -1,4 +1,4 @@
-import {useState} from 'react'
+  import {useState} from 'react'
 import login from '../assets/login.jpg'
 import { useLocation, useNavigate } from 'react-router-dom';
 import { resgisterschema } from '../components/formschema/registerschema';
