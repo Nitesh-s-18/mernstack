@@ -2,9 +2,6 @@ import { useEffect } from "react";
 import { useState } from "react";
 import API from "../../components/api";
 
-
-
-
 function Details() {
     const[userdata,setUserdata]=useState([])
     useEffect(()=>
@@ -35,6 +32,7 @@ function Details() {
     },[])
     return ( <>
     <h1>Welcome to Admin Dashboard</h1>
+    {userdata.length > 0 ? (
     <table>
         <thead>
             <th>S.no</th>
@@ -60,6 +58,9 @@ function Details() {
 
 
     </table>
+    ) : (
+        <p>No users found.</p>
+    )}
      </>);
 }
 
