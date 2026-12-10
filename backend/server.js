@@ -7,26 +7,26 @@ const dotenv=require("dotenv")
 
 dotenv.config()
 const app = express()
-const allowedorigins=["http://localhost:5173","https://mernstack-tau-swart.vercel.app"
-]
-const corsOptions={
-    origin:function (origin ,callback)
-    {
-        if(!origin)
+    const allowedorigins=["http://localhost:5173","https://mernstack-tau-swart.vercel.app"
+    ]
+    const corsOptions={
+        origin:function (origin ,callback)
         {
-            return callback(null,true)
-        }
-        else if(allowedorigins.includes(origin))
-        {
-            return callback(null,true)
-        }
-        else{
-            callback(new Error("Not allowed by CORS"))
-        }
-    },
-    methods:["GET","POST","PUT","PATCH","DELETE"],
-    allowedHeaders:["Content-Type","Authorization"]
-}
+            if(!origin)
+            {
+                return callback(null,true)
+            }
+            else if(allowedorigins.includes(origin))
+            {
+                return callback(null,true)
+            }
+            else{
+                callback(new Error("Not allowed by CORS"))
+            }
+        },
+        methods:["GET","POST","PUT","PATCH","DELETE"],
+        allowedHeaders:["Content-Type","Authorization"]
+    }
 app.use(cors(corsOptions))
 app.use(express.json())
 
@@ -36,9 +36,15 @@ const errormiddleware = require("./middleware/errorhandlingmiddleware")
 const limiter = require("./middleware/ratelimitmiddleware");
 
 
+
 app.use(limiter);
 app.use("/api/users",limiter,userRoutes)
 app.use("/api/auth",limiter,authRoutes)
+
+const taskroutes = require("./routes/taskroutes");
+app.use("/api/tasks", taskroutes);
+
+
 app.use(errormiddleware)
 
 const startServer = async () => {
