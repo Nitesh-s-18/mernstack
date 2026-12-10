@@ -18,7 +18,8 @@ const createTask=async(req,res)=>
     })
    res.status(200).json({
     success:true,
-    message:"Task created successfully"
+    message:"Task created successfully",
+    task
    })
    
 }
@@ -91,7 +92,7 @@ const deleteTask=async(req,res)=>
 {
 try
 {
-    const task=Task.findOneAndDelete({_id: req.params.id,user:req.user.id})
+    const task=await  Task.findOneAndDelete({_id: req.params.id,user:req.user.id})
     if(!task)
     {
         return res.status(404).json({
