@@ -34,7 +34,7 @@ catch(error)
 
 const getTask=async(req,res)=>{
     try{
-    const tasks=Task.find({user:req.user.id})
+    const tasks=await Task.find({user:req.user.id})
     res.status(200).json({
         success:true,
         tasks
@@ -91,7 +91,7 @@ const deleteTask=async(req,res)=>
 {
 try
 {
-    const task=Task.findByIdAndDelete({_id: req.params.id,user:req.user.id})
+    const task=Task.findOneAndDelete({_id: req.params.id,user:req.user.id})
     if(!task)
     {
         return res.status(404).json({
